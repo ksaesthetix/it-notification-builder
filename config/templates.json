@@ -1,0 +1,84 @@
+{
+  "options": {
+    "areas": [
+      "Finance feeds",
+      "Underwriting",
+      "Claims",
+      "Actuarial",
+      "Exposure management",
+      "Reporting & MI",
+      "Regulatory reporting"
+    ],
+    "systems": [
+      "Eclipse",
+      "Claims",
+      "Ignite",
+      "Ignite (Partial)",
+      "IDP",
+      "FAH"
+    ]
+  },
+  "templates": [
+    {
+      "id": "idp-load",
+      "name": "IDP Load Failure",
+      "status": "Identified",
+      "priority": "P1 – Critical",
+      "title": "IDP Load Failure",
+      "summary": "An issue affecting the overnight IDP load has been identified, and the load is currently being re-run.",
+      "desc": "An issue with the overnight IDP load has resulted in today's data load not completing successfully.",
+      "impact": "<ul><li>IDP data may not reflect the latest transactions.</li><li>Downstream reporting and related data feeds may be delayed.</li><li>Affected systems and reports will continue to show data from the previous successful load.</li></ul>",
+      "workaround": "No action is required from users at this time.",
+      "nextSteps": "The load is currently being re-run and is expected to complete within the next few hours. We will provide a further update once the load has completed.",
+      "impactedMode": "areas",
+      "impacted": []
+    },
+    {
+      "id": "fah-load",
+      "name": "FAH Load Failure (Tandem)",
+      "status": "Identified",
+      "priority": "P1 – Critical",
+      "title": "FAH Load Failure",
+      "summary": "An issue affecting the overnight FAH load has been identified, and a re-run is being arranged.",
+      "desc": "An issue with the overnight FAH load has resulted in today's finance data load not completing successfully.",
+      "impact": "<ul><li>Finance feeds may not reflect the latest transactions.</li><li>Finance reporting that relies on these feeds may be delayed.</li><li>Finance reports will continue to show data from the previous successful load.</li></ul>",
+      "workaround": "No action is required from users at this time.",
+      "nextSteps": "We are working to resolve the issue and will re-run the load once approved by Finance. We will provide a further update once the load has completed.",
+      "impactedMode": "areas",
+      "impacted": [
+        "Finance feeds"
+      ]
+    },
+    {
+      "id": "db-maint",
+      "name": "Database Upgrade / Refresh (Maintenance)",
+      "status": "Scheduled Maintenance",
+      "priority": "",
+      "title": "Planned Database Maintenance",
+      "summary": "Planned maintenance is scheduled to upgrade and refresh the databases supporting the systems listed below.",
+      "desc": "<div>Planned maintenance will be carried out to upgrade and refresh the databases supporting the impacted systems listed below. The work will take place during the scheduled window shown above.</div><div><br></div><div>Please save your work and log out of the impacted systems before the maintenance begins.</div>",
+      "impact": "<ul><li>The impacted systems will be unavailable for the duration of the maintenance window.</li><li>Reports and data feeds that rely on these systems may be delayed until the work is complete.</li></ul>",
+      "workaround": "",
+      "nextSteps": "",
+      "impactedMode": "systems",
+      "impacted": []
+    },
+    {
+      "id": "claims-upgrade",
+      "name": "Claims Upgrade – Quarterly Release (Maintenance)",
+      "status": "Scheduled Maintenance",
+      "priority": "",
+      "title": "Sequel Claims – Q4 Release – [Day Date Month]",
+      "summary": "Sequel Claims is being upgraded as part of our quarterly release schedule. Some systems will be unavailable or limited during the maintenance window below.",
+      "desc": "<div>We are due to upgrade Sequel Claims on [Day Date Month], to ensure we remain on track with our quarterly automated release schedule. The work will take place during the maintenance window shown above.</div><div><br></div><div>Please save your work and log out of the impacted systems before the window begins.</div>",
+      "impact": "<div><b>Eclipse UW – unavailable</b></div><div>Eclipse UW will be unavailable for the duration of the maintenance window.</div><div><br></div><div><b>Ignite – partial availability</b></div><div>Ignite will remain accessible during the maintenance window, however functionality will be limited. You will NOT be able to:</div><ul><li>Submit new submissions.</li><li>Process renewals.</li><li>Progress Eclipse workflow tasks via Ignite.</li></ul>",
+      "workaround": "",
+      "nextSteps": "",
+      "impactedMode": "systems",
+      "impacted": [
+        "Eclipse",
+        "Ignite (Partial)"
+      ]
+    }
+  ]
+}

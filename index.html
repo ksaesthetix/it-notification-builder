@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-GB" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Inigo Incident Notification Builder</title>
+<link rel="icon" href="assets/inigo-logo.png" type="image/png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="app">
+  <img src="assets/inigo-logo.png" alt="Inigo">
+  <div>
+    <h1>Incident Notification <span class="accent">Builder</span></h1>
+    <p>Write a branded employee notification and send it from your own mailbox.</p>
+  </div>
+</header>
+
+<main>
+<section class="panel" aria-label="Notification details">
+  <h2>1. Status</h2>
+  <div class="status-grid" id="statusGrid"></div>
+  <div class="mode-note" id="modeNote"></div>
+
+  <div class="row">
+    <div>
+      <label for="priority">Priority <span class="hint">(optional)</span></label>
+      <select id="priority">
+        <option value="">Not shown</option>
+        <option>P1 – Critical</option>
+        <option>P2 – High</option>
+        <option>P3 – Medium</option>
+        <option>P4 – Low</option>
+      </select>
+    </div>
+    <div>
+      <label>Text alignment</label>
+      <div class="seg" id="alignSeg">
+        <button type="button" data-align="center" aria-pressed="true">Centred</button>
+        <button type="button" data-align="left" aria-pressed="false">Left</button>
+      </div>
+    </div>
+  </div>
+
+  <label for="banner">Notification heading <span class="hint">(shown under the logo)</span></label>
+  <input id="banner" value="Technology - Service Notification" maxlength="80">
+
+  <h2>2. Incident details</h2>
+  <label for="template">Template <span class="hint">(optional – fills in the wording, which you can still edit)</span></label>
+  <div class="tpl-row">
+    <select id="template"></select>
+    <button class="btn ghost small" type="button" id="tplSave" title="Save the current details as a reusable template">Save as template</button>
+    <button class="btn ghost small" type="button" id="tplDelete" title="Delete the selected template">Delete</button>
+  </div>
+  <div class="tpl-tools">
+    <button type="button" class="linkbtn" id="tplExport" title="Download templates.json – commit it to the repo to share with the team">Export templates</button>
+    <button type="button" class="linkbtn" id="tplImport" title="Load a templates.json file into this browser">Import templates</button>
+    <button type="button" class="linkbtn" id="tplReset" title="Discard local changes and reload the shared templates">Reset to shared templates</button>
+    <input type="file" id="tplFile" accept="application/json,.json" hidden>
+  </div>
+
+  <label for="title" id="titleLbl">Incident title <span class="req">*</span> <span class="hint">– e.g. "Email delivery delays"</span></label>
+  <input id="title" maxlength="120">
+
+  <label for="summary">Summary line <span class="hint">(optional – replaces the standard line under the title)</span></label>
+  <input id="summary" maxlength="200">
+
+  <div id="refWrap">
+  <label for="ref">Incident reference <span class="req">*</span></label>
+  <input id="ref" placeholder="e.g. INC0012345" maxlength="40">
+  </div>
+
+  <div id="startedWrap">
+  <label id="startedLbl">Start time <span class="hint">(optional)</span></label>
+  <div class="dt" id="started" aria-labelledby="startedLbl"></div>
+  </div>
+
+  <div id="endsWrap">
+  <label id="endsLbl">Scheduled end <span class="hint">(optional)</span></label>
+  <div class="dt" id="ends" aria-labelledby="endsLbl"></div>
+  </div>
+
+  <label id="descLbl">Short description <span class="req">*</span></label>
+  <div class="rte-body" id="desc" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="descLbl" data-placeholder="What is happening, in plain language."></div>
+
+  <label id="areasLbl">Impacted <span class="hint" id="areasHint"></span></label>
+  <div class="seg small" id="impSeg" role="group" aria-label="Show impacted business areas or systems">
+    <button type="button" data-mode="areas" aria-pressed="true">Business areas</button>
+    <button type="button" data-mode="systems" aria-pressed="false">Systems</button>
+  </div>
+  <div class="chips mt6" id="areas" role="group" aria-labelledby="areasLbl"></div>
+  <div class="add-row">
+    <input id="optNew" placeholder="Add another option, e.g. Broker reporting" aria-label="New impacted option" maxlength="60">
+    <button class="btn ghost small" type="button" id="optAdd">Add</button>
+  </div>
+
+  <label id="impactLbl">Impact <span class="req">*</span></label>
+  <div class="rte-body" id="impact" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="impactLbl" data-placeholder="Who / what is affected, and how."></div>
+
+  <div id="workaroundWrap">
+  <label id="workaroundLbl">Workarounds / user actions <span class="hint">(optional)</span></label>
+  <div class="rte-body" id="workaround" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="workaroundLbl" data-placeholder="Leave blank if none – 'No action is required from you at this time.' is shown instead."></div>
+
+  <label id="nextStepsLbl">Next steps <span class="hint">(optional – what the team is doing next)</span></label>
+  <div class="rte-body" id="nextSteps" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="nextStepsLbl" data-placeholder="e.g. The load is re-running and should complete in the next few hours. Leave blank to hide this section."></div>
+  </div>
+
+  <div id="nextWrap">
+  <label id="nextLbl">Next update</label>
+  <div class="dt" id="nextUpdate" aria-labelledby="nextLbl"></div>
+  <input id="nextText" class="mt6" placeholder="…or free text instead, e.g. Within 60 minutes" aria-label="Next update free text">
+  </div>
+
+  <h2>3. Sender &amp; recipients</h2>
+  <label for="to">To <span class="req">*</span> <span class="hint">– separate addresses with ; or ,</span></label>
+  <input id="to" placeholder="e.g. allstaff@inigoinsurance.com">
+  <div class="row">
+    <div><label for="cc">Cc</label><input id="cc"></div>
+    <div><label for="bcc">Bcc</label><input id="bcc"></div>
+  </div>
+  <label for="team">Sent on behalf of</label>
+  <input id="team" value="Technology Team">
+  <label id="contactLbl">Support / contact line</label>
+  <div class="rte-body" id="contact" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="contactLbl" data-placeholder="How users can get help.">If you need assistance, please contact the IT Service Desk.</div>
+
+  <label for="subject">Email subject <span class="hint">(auto-filled – you can edit)</span></label>
+  <input id="subject">
+
+  <div class="actions">
+    <button class="btn primary" type="button" id="btnEml">Open in Outlook</button>
+    <button class="btn secondary" type="button" id="btnCopy">Copy &amp; open new email</button>
+    <button class="btn ghost" type="button" id="btnReset">Clear form</button>
+  </div>
+  <div class="msg" id="msg" role="status"></div>
+
+  <div class="help">
+    <strong>How to use</strong>
+    <ol>
+      <li>Pick a <strong>template</strong> (or choose a status and start from blank), then fill in the reference, times and anything else that has changed. Under <strong>Impacted</strong>, select business areas (e.g. Finance feeds) for incidents, or systems for maintenance. The preview on the right shows exactly what recipients will see.</li>
+      <li><strong>Templates:</strong> <em>Save as template</em> stores the current wording, status, priority and impacted selection under a name; <em>Delete</em> removes the selected one. These changes are kept in this browser only. To share them with the team, use <em>Export templates</em> and replace <code>config/templates.json</code> in the GitHub repo with the downloaded file – everyone then gets the same templates on their next visit. <em>Import templates</em> loads a file a colleague exported; <em>Reset to shared templates</em> discards your local changes.</li>
+      <li>Add the recipients (To / Cc / Bcc) and check the subject line.</li>
+      <li>Pick one of the two buttons:
+        <ul>
+          <li><strong>Open in Outlook</strong> – downloads the finished notification as an email file (.eml). Open the downloaded file and it appears as a new, unsent message in your email app, sent from <em>your</em> mailbox, with recipients, subject, logo and formatting already in place. Review it and press <strong>Send</strong>. This is the recommended option.</li>
+          <li><strong>Copy &amp; open new email</strong> – a fallback if the downloaded file won't open. It copies the formatted notification and opens a blank new email in your default email app with the recipients and subject filled in. Click in the message body, paste (Ctrl+V), then press <strong>Send</strong>.</li>
+        </ul>
+      </li>
+      <li><strong>Clear form</strong> empties the details so you can start the next notification.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="preview-wrap" aria-label="Email preview">
+  <div class="subject-line">Subject: <b id="subjPreview"></b></div>
+  <div id="preview"></div>
+</section>
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>
