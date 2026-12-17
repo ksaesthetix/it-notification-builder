@@ -11,7 +11,15 @@ header.app h1{font-size:20px;margin:0;font-weight:600}
 header.app p{margin:2px 0 0;font-size:13px;color:var(--grey)}
 header.app .accent{color:var(--yellow)}
 main{display:grid;grid-template-columns:minmax(360px,520px) 1fr;gap:24px;padding:24px 28px;max-width:1500px;margin-inline:auto}
-@media (max-width:1000px){main{grid-template-columns:1fr}}
+/* Pin the two sections to fixed cells so elements injected by browser extensions
+   (password managers etc.) can't take a cell and push the preview underneath. */
+main>.panel{grid-column:1;grid-row:1}
+main>.preview-wrap{grid-column:2;grid-row:1}
+main>:not(.panel):not(.preview-wrap){grid-column:1/-1}
+@media (max-width:1000px){
+  main{grid-template-columns:1fr}
+  main>.preview-wrap{grid-column:1;grid-row:2}
+}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
 .panel h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px;color:var(--navy)}
 .panel h2:not(:first-child){margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
